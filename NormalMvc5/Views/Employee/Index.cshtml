@@ -1,0 +1,64 @@
+﻿@model List<NormalMvc5.Dtos.EmployeeDto>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h2 class="text-center mt-3">Employee List</h2>
+<p>
+    <a asp-action="Create" class="btn btn-success mb-3">Add New Employeee</a>
+</p>
+
+<table class="table table-bordered table-striped mt-4">
+    <thead class="table-dark">
+        <tr>
+            <th>Id</th>
+            <th>FirstName</th>
+            <th>LastName</th>
+            <th>PhoneNo</th>
+            <th>Email</th>
+            <th>Gender</th>
+            <th>AadharNo</th>
+            <th>Country</th>
+            
+            <th>Street</th>
+            <th>City</th>
+            <th>State</th>
+            <th>BankName</th>
+            <th>BrancName</th>
+            <th>AccountNo</th>
+            <th>IFSCCode</th>
+            <th>Action</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var emp in Model)
+        {
+            <tr>
+                <td>@emp.Id</td>
+                <td>@emp.FirstName </td>
+                <td>@emp.LastName </td>
+                <td>@emp.PhoneNo</td>
+                <td>@emp.Email </td>
+                <td>@emp.Gender </td>
+                <td>@emp.AadharNo </td>
+                <td>@emp.Country </td>
+                <!-- AddressDto properties -->
+                <td>@emp.Address?.Street</td>
+                <td>@emp.Address?.City</td>
+                <td>@emp.Address?.State</td>
+                <!-- BankDetailsDto properties -->
+                <td>@emp.BankDetails.BankName </td>
+                <td>@emp.BankDetails.BranchName </td>
+                <td>@emp.BankDetails.AccountNo </td>
+                <td>@emp.BankDetails.IFSCCode </td>
+                <td>
+                    <a asp-controller="Employee" asp-action="Edit" asp-route-id="@emp.Id" class="btn btn-sm btn-primary">Edit</a>
+                    <a asp-controller="Employee" asp-action="Details" asp-route-id="@emp.Id" class="btn btn-sm btn-info">Details</a>
+                    <a asp-controller="Employee" asp-action="Delete" asp-route-id="@emp.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
